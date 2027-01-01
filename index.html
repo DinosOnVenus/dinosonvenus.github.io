@@ -75,8 +75,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .cikan { transform: translateY(4%) scale(.4); transform-origin: 50% 58%; transition: transform .45s cubic-bezier(.5, 0, .7, .4); }
 .cikan > img:first-child { clip-path: inset(0 0 15% 0); }
 .nest .e .ikon { position: absolute; left: 30%; top: 37.5%; width: 38.4%; transform-origin: 50% 100%; aspect-ratio: 1; border-radius: 23%; object-fit: cover; box-shadow: 0 0 0 3px #43193f, 0 7px 14px #43193f55; }
-.kapak { transform-origin: 50% 48.7%; transition: transform .5s cubic-bezier(.5, 0, .6, 1); }
-.nest.hazir:hover .kapak { transform: translateY(-2%) rotate(2deg); }
+.kapak { transform-origin: 50% 48.7%; transition: transform .5s cubic-bezier(.5, 0, .6, 1), transform-origin 0s .5s; } /* dönme noktası ancak kabuk yerine oturunca değişir, yoksa kapanırken zıplar */
 .nest[aria-pressed=true] .cikan { transform: translateY(-21%); transition: transform .8s .1s cubic-bezier(.25, 1.35, .45, 1); }
 /* üst kabuk fırlar, ters dönüp yuvanın kenarına düşer */
 .nest[aria-pressed=true] .kapak { transform: translate(42%, 27%) rotate(158deg) scale(.58); transition: transform .75s cubic-bezier(.3, 1.15, .5, 1); }
