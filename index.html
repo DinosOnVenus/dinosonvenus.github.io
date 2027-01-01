@@ -53,11 +53,25 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .stage .green { left: 65.5%; top: 52.3%; width: 17.5%; }
 .stage .blue { left: 52.5%; top: 66.5%; width: 9%; }
 .stage .dino { position: absolute; } .stage .dino img { position: static; width: 100%; } .stage .blue img { position: absolute; left: 0; top: 0; width: 138.9%; } .stage .green { transform: scaleX(-1); }
+/* ön izleme: manzaranın 64 piksellik bulanık hâli, resimler hazır olunca solar */
+.perde { --w: max(100vw, calc(var(--h) * 1.6)); position: absolute; z-index: 1; bottom: 90px; left: calc((100vw - var(--w)) * var(--f, .5)); width: var(--w); aspect-ratio: 1.6; pointer-events: none; opacity: 0; transition: opacity .7s; background: url(data:image/webp;base64,UklGRuYBAABXRUJQVlA4INoBAADwCwCdASpAACgAPqE+m0mmIyKhN/jtUMAUCWYAnTLQhng1PSgO87MPmaRFrn6XU9qfqrs99LqOaz6h4vpTmI8MKnCGqz6T4coZLDAPHnc/APHcJPudUlqtxffCcfF3W1S4zeH+a3qB5AD8dIt1pb5uk2VRbhxzCku8d/xtOR3JFL+F7T2VxEitH7+G/U5ICbz2qNluyva0CPgoamjwe169XqjDPYejrsuKuJbW1EoNWHbXB/RpatcjJbBHCFQXLO0bz9HdHgLBL1cHK0do+ljV8e+N3EgVieqG/CUFg9b2b2VDhJjbRXcOQGPpEid3KSST0ODWrcl6l/yaVbXo+1SBdYhRqEO7DftfdkRI1dvnbTa4dVvFr2SoLYPmCVCOAdJU31h20Fraafo2ntrrlp5epGpmFnY9/bLNoxJkQbrKhDF8YP9heqc8o0vCstPT3I/P17pwBOy0owjuKRYjXHtX6IR1QQqZd/bzDfBwpWFNW8r3KG0NbDvvIjgK1HWzRQ03GyYw2gj6UlBTqz7QQ//Lt4GVwQ2jymOmh9MVt1GX/3lGA4sCgoemF7hUwesPvr4FJkeNeFYaIPoFWAdotVx5fxDUf8yUMUwWYU+rgi81Zv8YrqyBRq0jgAA=) 0 0 / 100% 100%; box-shadow: 0 90px 0 #e1a07c; }
+.hero.bekliyor ~ .bird { visibility: hidden; }
+.nest { transition: opacity .5s; } .nest.iniyor { opacity: 0; }
+.bekliyor .perde { opacity: 1; transition: none; }
+.bekle :is(#games, #games *, .seabed, footer) { background-image: none !important; }
 .bank { bottom: 0; height: 236px; background-image: url(bank.webp); z-index: 1; }
 
 #games { scroll-margin-top: 50px; position: relative; margin-top: -1px; padding: 41px 4vw 470px; background: #e0a482 url(grass.webp) 0 0 / 1000px; text-align: center; }
-#games > h2, #games > p, #eggs { position: relative; z-index: 1; }
-#eggs { display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: space-evenly; gap: 32px; margin-top: 56px; }
+#games > h2, #games > p, .yumurtalik { position: relative; z-index: 1; }
+/* yumurta şeridi: sığıyorsa ortada durur, sığmazsa yuvalarıyla birlikte yana kayar */
+.yumurtalik { margin: 0 -4vw; }
+#eggs { display: flex; gap: 4vw; padding: 56px 4vw 8px; overflow: auto hidden; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none; }
+#eggs::-webkit-scrollbar { display: none; }
+.game { flex: 0 0 clamp(210px, 26vw, 320px); scroll-snap-align: center; } .game:first-child { margin-left: auto; } .game:last-child { margin-right: auto; }
+.ok { position: absolute; z-index: 3; top: calc(56px + clamp(210px, 26vw, 320px) * .55); width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%; background: var(--sun); box-shadow: 0 4px 0 #b9822b; cursor: pointer; }
+.ok::before { content: ""; position: absolute; inset: 17px; border: solid var(--ink); border-width: 4px 4px 0 0; } .ok[hidden] { display: none; }
+.geri { left: 14px; } .geri::before { transform: translateX(3px) rotate(-135deg); } .ileri { right: 14px; } .ileri::before { transform: translateX(-3px) rotate(45deg); }
+@media (hover: none) { .ok { display: none; } }
 .game h3 { font-size: 30px; margin-top: 10px; }
 .game p { margin-top: 2px; font-weight: 700; white-space: pre-line; }
 .yuva { position: relative; }
@@ -150,10 +164,10 @@ footer { position: relative; margin-top: -1px; padding: 10px 6vw 40px; backgroun
   .marka { top: 10px; width: 132px; height: 52px; } .marka .uzun { width: 132px; } .marka .yuvarlak { width: 74px; }
   nav { padding-right: 12px; font-size: clamp(12px, 4vw, 16px); } nav div { gap: 0; } nav div a { padding: 0 5px; }
   body { font-size: 17px; }
-  .stage { --f: .55; }
+  .stage, .perde { --f: .55; }
   .stage .green { left: 51.7%; top: 55.3%; width: 16%; } .stage .blue { left: 38.9%; top: 68.1%; width: 8.2%; }
   #games { padding-bottom: 430px; }
-  #eggs { grid-template-columns: minmax(0, 240px); justify-content: center; gap: 48px; }
+  #eggs { gap: 26px; padding-inline: calc(50vw - 120px); scroll-snap-type: x mandatory; } .game { flex-basis: 240px; } .ok { top: 190px; }
   #studio { margin-left: 0; margin-top: 60px; }
   #contact { margin: 560px 0 0; }
   .sea { padding-bottom: 560px; }
@@ -191,12 +205,27 @@ footer { position: relative; margin-top: -1px; padding: 10px 6vw 40px; backgroun
     </div>
     <h1 class="gizli">DoV Game Studio, Dinos on Venus</h1>
     <div class="strip bank"></div>
+    <div class="perde"></div>
   </header>
+  <script>
+  /* YÜKLEME SIRASI: önce yalnızca ilk ekranın resimleri iner, hazır olana kadar bulanık ön izleme durur ve manzara tek seferde açılır.
+     Yumurta, deniz ve toprak altı ondan sonra ya da ilk kaydırmada iner: resimlerde data-src, betiklerde "sonra" bunu bekler. */
+  const sonra = new Promise(ac => {
+    const kok = document.documentElement, hero = document.querySelector(".hero"), goster = () => hero.classList.remove("bekliyor");
+    kok.classList.add("bekle"); hero.classList.add("bekliyor");
+    const arka = ["green-boyun.webp?3", "green-bas.webp?3", "bank.webp", "ince.webp"].map(a => { const r = new Image(); r.src = a; return r; });
+    /* dinoların boynu ve başı dino.js ile çizilir; manzara onlar çizilmeden açılmaz */
+    const dinolar = [...hero.querySelectorAll(".dino")].map(k => new Promise(h => k.addEventListener("cizildi", h, { once: true })));
+    Promise.all([...[...hero.querySelectorAll("img"), ...arka].map(r => r.decode().catch(() => {})), ...dinolar]).then(() => { goster(); ac(); });
+    setTimeout(goster, 15000); setTimeout(ac, 15000); /* bir dosya hiç gelmezse sonsuza dek beklemesin */ addEventListener("scroll", ac, { once: true, passive: true });
+  });
+  sonra.then(() => { document.documentElement.classList.remove("bekle"); document.querySelectorAll("img[data-src]").forEach(r => { r.src = r.dataset.src; }); });
+  </script>
 
   <section id="games">
     <h2>Our games are hatching</h2>
     <p>Every game starts as an egg.</p>
-    <div id="eggs"></div>
+    <div class="yumurtalik"><div id="eggs"></div><button class="ok geri" type="button" aria-label="Previous eggs" hidden></button><button class="ok ileri" type="button" aria-label="More eggs" hidden></button></div>
     <div class="strip shore"></div>
   </section>
 
@@ -215,7 +244,6 @@ footer { position: relative; margin-top: -1px; padding: 10px 6vw 40px; backgroun
     <h2>Be there when the eggs hatch</h2>
     <div class="links">
       <a class="btn" href="mailto:dinosonvenus@gmail.com">Email us</a>
-      <a class="btn" href="https://github.com/DinosOnVenus">GitHub</a>
       <!-- YouTube eklemek için: adresi değiştir, sonra bu satırı ve altındaki ok satırını sil
       <a class="btn" href="https://www.youtube.com/@KANALADI">YouTube</a>
       -->
@@ -223,7 +251,7 @@ footer { position: relative; margin-top: -1px; padding: 10px 6vw 40px; backgroun
   </section>
   <div class="strip seabed"></div>
   <div class="fly plesio" aria-hidden="true">
-    <span><img class="f1" src="flipper.webp" alt=""><img class="f2" src="flipper.webp" alt=""></span><span><img class="f1" src="flipper.webp" alt=""><img class="f2" src="flipper.webp" alt=""></span><img class="b" src="plesio.webp?2" alt="">
+    <span><img class="f1" data-src="flipper.webp" width="320" height="300" alt=""><img class="f2" data-src="flipper.webp" width="320" height="300" alt=""></span><span><img class="f1" data-src="flipper.webp" width="320" height="300" alt=""><img class="f2" data-src="flipper.webp" width="320" height="300" alt=""></span><img class="b" data-src="plesio.webp?2" width="520" height="988" alt="">
   </div>
 </main>
 
@@ -240,52 +268,57 @@ footer { position: relative; margin-top: -1px; padding: 10px 6vw 40px; backgroun
   </div>
 </footer>
 
+<script src="oyunlar.js"></script>
 <script src="ucus.js?17"></script>
 <script src="duman.js?14"></script>
-<script src="bulut.js?4"></script>
+<script src="bulut.js?5"></script>
 <script src="orman.js?11"></script>
-<script src="nehir.js?5"></script>
+<script src="nehir.js?6"></script>
 <script src="siluet.js?7"></script>
-<script src="cimen.js?3"></script>
-<script src="kiyi.js?9"></script>
-<script src="dip.js?7"></script>
-<script src="deniz.js?8"></script>
-<script src="dino.js?16"></script>
+<script src="cimen.js?4"></script>
+<script src="kiyi.js?10"></script>
+<script src="dip.js?8"></script>
+<script src="deniz.js?9"></script>
+<script src="dino.js?17"></script>
 <script>
 {
-  /* OYUNLARINI BURADAN DÜZENLE
-     ad: oyunun adı, yazi: kısa tanıtım, ikon: oyun ikonunun dosya adı (kare resim, bu sayfanın yanında durur)
-     link: oyunun mağaza adresi; yazınca hem ikon tıklanır olur hem altta düğme çıkar, boşsa ikisi de olmaz
-     Boş {} kuluçkadaki yumurtadır: açılmaz, altında "Still incubating" yazar */
-  const OYUNLAR = [
-    { ad: "Upside Down", yazi: "Chess on a shifting board. Twist the cube, outsmart your rival, checkmate!\nComing soon", ikon: "upside-down.webp", link: "" },
-    {},
-    {}
-  ];
+  /* Oyunlar oyunlar.js dosyasında durur, panelden düzenlenir */
+  const LISTE = typeof OYUNLAR === "undefined" ? [{}, {}, {}] : OYUNLAR;
   /* ROTALAR: [bölümün neresi, ekranda soldan, ekranda yukarıdan], hepsi 0 ile 1 arası */
   const wide = innerWidth > 760;
   const YUZUS = wide ? [[0, .15, .26], [.09, .15, .30], [.20, .17, .60], [.36, .40, .74], [.50, .60, .60], [.62, .70, .44], [.72, .60, .4]]
                      : [[0, .74, .31], [.07, .75, .35], [.16, .88, .56], [.27, .90, .70], [.40, .34, .68], [.55, .64, .44], [.72, .60, .4]];
 
   const box = document.getElementById("eggs");
-  OYUNLAR.forEach((o, i) => {
-    const n = i % 3 + 1, yap = (ad, sinif, yazi) => { const e = document.createElement(ad); if (sinif) e.className = sinif; if (yazi) e.textContent = yazi; return e; };
+  LISTE.forEach((o, i) => {
+    const n = [1, 2, 3].includes(o.renk) ? o.renk : i % 3 + 1, yap = (ad, sinif, yazi) => { const e = document.createElement(ad); if (sinif) e.className = sinif; if (yazi) e.textContent = yazi; return e; };
     const g = yap("div", "game"), yuva = yap("div", "yuva"), b = yap("button", "nest y" + n), yazilar = yap("div", "yazilar"), once = yap("div", "once");
     b.type = "button"; b.setAttribute("aria-pressed", "false");
-    b.innerHTML = `<img class="n" src="nest-back.webp?2" alt=""><span class="e cikan"><img src="baby${n}.webp?7" alt=""><img src="el${n}.webp?3" alt=""></span><span class="e kabuk"><img src="egg${n}-bottom.webp?2" alt="" style="position:relative"></span><img class="n" src="nest-front.webp?3" alt=""><span class="e kapak kabuk"><img src="egg${n}-top.webp?2" alt=""></span>`;
+    b.innerHTML = `<img class="n" data-src="nest-back.webp?2" alt=""><span class="e cikan"><img data-src="baby${n}.webp?7" alt=""><img data-src="el${n}.webp?3" alt=""></span><span class="e kabuk"><img data-src="egg${n}-bottom.webp?2" alt="" style="position:relative"></span><img class="n" data-src="nest-front.webp?3" alt=""><span class="e kapak kabuk"><img data-src="egg${n}-top.webp?2" alt=""></span>`;
     const salla = sonra => { if (b.classList.contains("catliyor")) return; b.classList.add("catliyor"); setTimeout(() => { b.classList.remove("catliyor"); if (sonra) sonra(); }, 420); };
     yuva.append(b); yazilar.append(once); g.append(yuva, yazilar); box.append(g);
     if (!o.ad) { once.append(yap("h3", "", "Still incubating")); b.setAttribute("aria-label", "This egg is still incubating"); b.onclick = () => salla(); return; }
     once.append(yap("h3", "", "Help the game hatch"), yap("p", "", "Tap the egg")); b.classList.add("hazir"); b.setAttribute("aria-label", "Help the game hatch");
-    const ikon = yap("img", "ikon"), bilgi = yap("div", "bilgi"); ikon.src = o.ikon; ikon.alt = ""; b.querySelector(".cikan img").after(ikon);
+    const ikon = yap("img", "ikon"), bilgi = yap("div", "bilgi"); ikon.dataset.src = o.ikon; ikon.alt = ""; b.querySelector(".cikan img").after(ikon);
     bilgi.append(yap("h3", "", o.ad), yap("p", "", o.yazi)); yazilar.append(bilgi); yazilar.setAttribute("aria-live", "polite");
-    if (o.link) { const a = yap("a", "btn", "View game"), c = yap("a", "ikon-link"); a.href = c.href = o.link; c.setAttribute("aria-label", "View " + o.ad); bilgi.append(a); yuva.append(c); }
+    /* mağaza adresi varsa ikon tıklanır olur ve altta mağaza düğmesi çıkar, yoksa "Coming soon" yazar */
+    if (/^https:\/\//.test(o.link || "")) {
+      const play = o.link.startsWith("https://play.google.com/"), a = yap("a", "btn", play ? "Get it on Google Play" : "View game"), c = yap("a", "ikon-link"); a.href = c.href = o.link; c.setAttribute("aria-label", o.ad + (play ? " on Google Play" : "")); bilgi.append(a); yuva.append(c);
+    } else bilgi.append(yap("p", "", "Coming soon"));
     /* açılırken önce sallanır, sonra çatlar; yazı da o anda değişir */
     b.onclick = () => {
       const acik = b.getAttribute("aria-pressed") === "true", cevir = () => { b.setAttribute("aria-pressed", String(!acik)); g.classList.toggle("acik", !acik); };
       acik || matchMedia("(prefers-reduced-motion: reduce)").matches ? cevir() : salla(cevir);
     };
   });
+
+  /* her yuva, bütün parçaları inince tek seferde belirir */
+  const yuvalar = [...box.querySelectorAll(".nest")]; yuvalar.forEach(y => y.classList.add("iniyor"));
+  sonra.then(() => yuvalar.forEach(y => Promise.all([...y.querySelectorAll("img")].map(r => { if (r.dataset.src) r.src = r.dataset.src; return r.decode().catch(() => {}); })).then(() => y.classList.remove("iniyor"))));
+  /* şeridin okları: yalnızca o yanda görünmeyen yumurta varsa çıkar */
+  const [geri, ileri] = document.querySelectorAll(".ok"), oklar = () => { const son = box.scrollWidth - box.clientWidth; geri.hidden = box.scrollLeft < 8; ileri.hidden = box.scrollLeft > son - 8; };
+  const kay = y => box.scrollBy({ left: y * Math.max(box.children[0] ? box.children[0].offsetWidth * 1.1 : 0, box.clientWidth * .6), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  geri.onclick = () => kay(-1); ileri.onclick = () => kay(1); box.addEventListener("scroll", oklar, { passive: true }); new ResizeObserver(oklar).observe(box); oklar();
 
   siluetler(document.querySelector(".suru"), document.querySelector(".iri"), matchMedia("(prefers-reduced-motion: reduce)").matches);
   dinolariCanlandir([...document.querySelectorAll(".dino")], matchMedia("(prefers-reduced-motion: reduce)").matches);

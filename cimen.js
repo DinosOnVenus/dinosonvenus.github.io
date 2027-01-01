@@ -63,7 +63,7 @@ void main() { /* yer: dip x, y, uzunluk, kalınlık; uc: dipten uca 0-1, hangi k
   };
   const uyan = () => { if (!istek) istek = requestAnimationFrame(kare); };
   tuval.dene = { durum: () => ({ n, B, X, Y, hareket, H }) };
-  Promise.all(["bank-duz.webp", "grass-duz.webp"].map(a => { const r = new Image(); r.src = a; return r.decode(); })).then(() => {
+  Promise.all(["bank-duz.webp", "grass-duz.webp"].map(a => sonra.then(() => { const r = new Image(); r.src = a; return r.decode(); }))).then(() => {
     olc(); for (let i = 0; i < n; i++) B[i] = DURUS[i]; serit.style.backgroundImage = "url(bank-duz.webp)"; bolum.style.backgroundImage = "url(grass-duz.webp)"; bolum.prepend(tuval);
     new ResizeObserver(() => { olc(); uyan(); }).observe(bolum); new IntersectionObserver(g => { gorunur = g[g.length - 1].isIntersecting; uyan(); }).observe(tuval); document.addEventListener("visibilitychange", uyan);
     tuval.addEventListener("webglcontextlost", () => { tuval.remove(); gorunur = false; serit.style.backgroundImage = bolum.style.backgroundImage = ""; });

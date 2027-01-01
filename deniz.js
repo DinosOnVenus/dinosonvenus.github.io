@@ -132,7 +132,7 @@ void main() {
   /* ---------- yüzenin gövdesi ve kuyruğu ---------- */
   function kuyruk() {
     const im = yuzen.querySelector(".b"), e = document.createElement("canvas"), c = e.getContext("2d"), N = 52, EN = 1.7, BOY = 1.12; let w = 0, h = 0, d = 1, t = 0, hiz = 0, y0 = scrollY, kollar = [];
-    const r = new Image(); r.src = im.src; r.decode().then(() => {
+    const r = new Image(); sonra.then(() => { r.src = im.src; return r.decode(); }).then(() => {
       const k = document.createElement("canvas"); k.width = r.naturalWidth; k.height = r.naturalHeight; k.getContext("2d").drawImage(r, 0, 0); e.className = "govde";
       const olc = () => { w = im.offsetWidth || w; h = im.offsetHeight || h; d = Math.min(2, devicePixelRatio || 1); e.style.cssText = `left:${im.offsetLeft - w * (EN - 1) / 2}px;top:${im.offsetTop}px;width:${w * EN}px;height:${h * BOY}px`; e.width = Math.round(w * EN * d); e.height = Math.round(h * BOY * d);
         /* yüzgeçlerin kökü gövdenin neresinde: u boyunca, uzak omurgadan yana. İkinci span aynalı, orada x ve açı ters */

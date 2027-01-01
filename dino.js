@@ -51,7 +51,7 @@ function yavruKur(kutu) {
         /* boynun her ince dilimi olduğu gibi yerine taşınır; komşusuyla üst üste bindiği için ek yeri kalmaz */
         c.save(); c.setTransform(Math.cos(a) * K, Math.sin(a) * K, -Math.sin(a) * K, Math.cos(a) * K, x * K, (y + UST) * K); c.beginPath(); c.rect(-h / 2, -r, h, 2 * r); c.clip(); c.rotate(-a0); c.translate(-x0, -y0); const R = Math.hypot(r, h / 2), sx = Math.max(0, Math.floor((x0 - R) * K)), sy = Math.max(0, Math.floor((y0 - R) * K)), sw = Math.min(kucuk[1].width - sx, Math.ceil(2 * R * K) + 2), sh = Math.min(kucuk[1].height - sy, Math.ceil(2 * R * K) + 2); if (sw > 0 && sh > 0) c.drawImage(kucuk[1], sx, sy, sw, sh, sx / K, sy / K, sw / K, sh / K); c.restore(); }
       if (D) { let i = 0; while (i < N - 1 && ilk[i][0] < BEKLE.blue.goz[0]) i++; const [x0, y0, a0] = ilk[i], [x, y, a] = P[i]; c.setTransform(Math.cos(a) * K, Math.sin(a) * K, -Math.sin(a) * K, Math.cos(a) * K, x * K, (y + UST) * K); c.rotate(-a0); c.translate(-x0, -y0); gozKapa(c, "blue", D.goz); } } };
-  Promise.all(resim.map(r => r.decode())).then(() => { hazir = true; kutu.append(t); o.olc(); o.ciz(o.u || 0); resim.forEach(r => r.style.visibility = "hidden"); }).catch(() => {});
+  Promise.all(resim.map(r => r.decode())).then(() => { hazir = true; kutu.append(t); o.olc(); o.ciz(o.u || 0); resim.forEach(r => r.style.visibility = "hidden"); }).catch(() => {}).then(() => kutu.dispatchEvent(new Event("cizildi")));
   return o;
 }
 
@@ -59,7 +59,7 @@ function dinolariCanlandir(kutular, sakin) {
   const kis = v => Math.min(1, Math.max(0, v)), yum = v => (v = kis(v)) * v * (3 - 2 * v), RAD = Math.PI / 180, N = 64, EN = 1.5, UST = .25, BOY = 1.53, YER = 1.165, KUYRUK = .275, PAY = .012;
   const al = s => { const r = new Image(); r.src = s; return r.decode().then(() => r); };
   const hepsi = kutular.map(kutu => { if (kutu.dataset.ad === "blue") return yavruKur(kutu); const t = document.createElement("canvas"), ad = kutu.dataset.ad, o = { kutu, t, c: t.getContext("2d"), b: BOYUN[ad], ad, w: 0 }; t.style.cssText = `position:absolute;left:0;top:0;width:${EN * 100}%;aspect-ratio:${EN}/${BOY}`; kutu.append(t);
-    Promise.all([al(ad + "-boyun.webp?3"), al(ad + "-bas.webp?3")]).then(r => { [o.boyun, o.kafa] = r; return o.kutu.querySelector("img").decode(); }).then(() => { o.resim = o.kutu.querySelector("img"); o.resim.style.visibility = "hidden"; olc(o); ciz(o); }).catch(() => {}); return o; }).filter(Boolean);
+    Promise.all([al(ad + "-boyun.webp?3"), al(ad + "-bas.webp?3")]).then(r => { [o.boyun, o.kafa] = r; return o.kutu.querySelector("img").decode(); }).then(() => { o.resim = o.kutu.querySelector("img"); o.resim.style.visibility = "hidden"; olc(o); ciz(o); }).catch(() => {}).then(() => o.kutu.dispatchEvent(new Event("cizildi"))); return o; }).filter(Boolean);
   let u = 0, istek = 0, son = 0, saat = 0, cizim = 0;
   const olc = o => { if (o.olc) return o.olc(); o.w = o.kutu.offsetWidth; o.d = Math.min(2, devicePixelRatio || 1); o.t.style.top = -UST * o.w + "px"; o.t.width = Math.round(o.w * EN * o.d); o.t.height = Math.round(o.w * BOY * o.d);
     if (o.resim && o.w) { const e = document.createElement("canvas"), q = e.getContext("2d"); e.width = Math.round(o.w * o.d); e.height = Math.round(e.width * o.resim.naturalHeight / o.resim.naturalWidth); q.imageSmoothingQuality = "high"; q.drawImage(o.resim, 0, 0, e.width, e.height); o.govde = e; } };

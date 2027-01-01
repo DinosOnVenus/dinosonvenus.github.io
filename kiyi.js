@@ -63,7 +63,7 @@ void main() {
     };
     const kare = an => { istek = 0; if (!gorunur || document.hidden || !arka.isConnected) return; istek = requestAnimationFrame(kare); const f = an - son0; if (f < 1000 / (izler.length ? SU.KARE * 1.5 : SU.KARE) * ormanYuk - 5 || (ormanSira === an && f < 300)) return; ormanSira = son0 = an; const dt = Math.min(f / 1000, .15); t += dt; halkala(dt); ciz(); };
     const uyan = () => { if (!istek) istek = requestAnimationFrame(kare); }, r = new Image(); arka.dene = () => ({ t, halka: izler.length, hata: gl.getError() });
-    r.src = "su-doku.webp"; r.decode().then(() => {
+    sonra.then(() => { r.src = "su-doku.webp"; return r.decode(); }).then(() => {
       doku(0, "doku", gl.REPEAT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, r); olc(); ciz(); addEventListener("resize", () => { olc(); ciz(); });
       new IntersectionObserver(e => { gorunur = e[e.length - 1].isIntersecting; uyan(); }).observe(arka); document.addEventListener("visibilitychange", uyan); uyan();
     }).catch(() => arka.remove());

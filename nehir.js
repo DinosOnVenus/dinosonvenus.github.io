@@ -29,7 +29,7 @@ function nehriCanlandir(nehir, bitki) {
   };
 
   /* ---- su ---- */
-  const yukle = ad => { const r = new Image(); r.src = ad; return r.decode().then(() => r); };
+  const yukle = ad => sonra.then(() => { const r = new Image(); r.src = ad; return r.decode().then(() => r); });
   const su = kur("attribute vec2 a; uniform vec4 gor; varying vec2 p; void main() { p = vec2(gor.x + a.x * gor.y, mix(985., 1250., a.y)); gl_Position = vec4(a.x * 2. - 1., 1. - (p.y - gor.z) / gor.w * 2., 0., 1.); }", `precision highp float; varying vec2 p; uniform sampler2D doku, kiyi, sinir; uniform float t;
 float uzak(vec2 q) { return (texture2D(doku, vec2(q.x / 2000., (clamp((q.y - 985.) / 265., .006, .994)) * .5)).r * 255. - 127.5) / 32.; }
 float yakin(vec2 q) { return (texture2D(doku, vec2(q.x / 2000., .5 + (clamp((q.y - 985.) / 265., .006, .994)) * .5)).r * 255. - 127.5) / 32.; }

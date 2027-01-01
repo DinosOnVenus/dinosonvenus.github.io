@@ -71,7 +71,7 @@ function fosiliKur(deniz, alan, yuzen, sakin) {
   /* resimler önceden tuvale alınır ki ilk dalışta çözülmeyi beklemesin */
   const hazirla = (im, koyu) => { const k = document.createElement("canvas"), q = k.getContext("2d"); k.width = im.naturalWidth; k.height = im.naturalHeight; q.drawImage(im, 0, 0); if (koyu) { q.globalCompositeOperation = "source-in"; q.fillStyle = "#221828"; q.fillRect(0, 0, k.width, k.height); } return k; };
   s.olc(); addEventListener("resize", s.olc); addEventListener("load", s.olc);
-  Promise.all(["iskelet.webp", "yuzgec.webp", "ammonit.webp?2"].map(a => { const r = new Image(); r.src = a; return r.decode().then(() => r); })).then(r => { resim = [hazirla(r[0]), hazirla(r[1]), hazirla(r[0], true), hazirla(r[1], true), hazirla(r[2]), hazirla(r[2], true)]; alan.querySelector("img").style.visibility = "hidden"; s.olc(); u = .5; ciz(); u = 0; ciz(); if (sakin) { s.adim(16); ciz(); } }).catch(() => {});
+  Promise.all(["iskelet.webp", "yuzgec.webp", "ammonit.webp?2"].map(a => sonra.then(() => { const r = new Image(); r.src = a; return r.decode().then(() => r); }))).then(r => { resim = [hazirla(r[0]), hazirla(r[1]), hazirla(r[0], true), hazirla(r[1], true), hazirla(r[2]), hazirla(r[2], true)]; alan.querySelector("img").style.visibility = "hidden"; s.olc(); u = .5; ciz(); u = 0; ciz(); if (sakin) { s.adim(16); ciz(); } }).catch(() => {});
   if (sakin) addEventListener("resize", () => { u = 1; ciz(); });
   tuval.dene = () => ({ u, D: dalis(), S0, S1, B, L0, X }); return s;
 }
