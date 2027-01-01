@@ -15,9 +15,5 @@ const OYUNLAR = [
   {
     "id": "76d431b8",
     "renk": 3
-  },
-  {
-    "id": "5849f572",
-    "renk": 1
   }
 ];
