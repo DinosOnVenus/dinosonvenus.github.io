@@ -6,7 +6,7 @@ const OYUNLAR = [
     "ad": "Upside Down",
     "yazi": "Chess on a shifting board. Twist the cube, outsmart your rival, checkmate!",
     "ikon": "upside-down.webp",
-    "link": ""
+    "link": "https://play.google.com/store/apps/details?id=com.dinosonvenus.upsidedown"
   },
   {
     "id": "d727e516",
